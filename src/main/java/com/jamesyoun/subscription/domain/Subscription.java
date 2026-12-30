@@ -30,6 +30,10 @@ public record Subscription(
     }
 
     public Subscription cancel() {
+        if (status == SubscriptionStatus.CANCELLED) {
+            return this;
+        }
+
         return new Subscription(
                 subscriptionId,
                 customerId,

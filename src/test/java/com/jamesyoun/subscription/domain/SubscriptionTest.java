@@ -48,6 +48,14 @@ class SubscriptionTest {
     }
 
     @Test
+    void cancellingAlreadyCancelledSubscriptionReturnsSameInstance() {
+        Subscription subscription =
+                createSubscription(SubscriptionStatus.CANCELLED);
+
+        assertSame(subscription, subscription.cancel());
+    }
+
+    @Test
     void activeSubscriptionIsEligibleWhenDue() {
         Subscription subscription =
                 createSubscription(SubscriptionStatus.ACTIVE);
